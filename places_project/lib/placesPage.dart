@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:places_project/screens/widget/places_list.dart';
 
 class Placespage extends StatefulWidget {
   const Placespage({super.key});
@@ -20,8 +21,8 @@ class _PlacespageState extends State<Placespage> {
           ),
         ],
       ),
-      body: const Center(
-        child: Text('The places you add will be shown here'),
+      body: const PlaceList(
+        places: [],
       ),
     );
   }
