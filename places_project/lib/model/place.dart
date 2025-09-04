@@ -4,8 +4,8 @@ const uuid = Uuid();
 
 class Place {
   final String id;
-  final String titel;
+  final String titele;
 
-  Place({ required this.titel}):
+  Place({ required this.titele}):
   id=uuid.v4();
 }

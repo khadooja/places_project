@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:places_project/model/place.dart';
+import 'package:places_project/screens/plases_detiles.dart';
 
 class PlaceList extends StatelessWidget {
   const PlaceList({super.key, required this.places});
@@ -18,9 +19,13 @@ class PlaceList extends StatelessWidget {
                 child: Text((index + 1).toString()),
               ),
               title: Text(
-                places[index].titel,
+                places[index].titele,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
+              onTap: () {
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (ctx) => PlasesDetiles(place: places[index])));
+              },
             ));
   }
 }
