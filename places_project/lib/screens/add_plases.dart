@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:places_project/provider/user_places.dart';
+import 'package:places_project/screens/widget/image_input.dart';
+import 'package:places_project/screens/widget/location_input.dart';
 
 class AddPlaceScreen extends ConsumerStatefulWidget {
   const AddPlaceScreen({super.key});
@@ -47,25 +49,15 @@ class _AddPlaceScreenState extends ConsumerState<AddPlaceScreen> {
                       controller: _titelController,
                     ),
                     const SizedBox(height: 10),
-                    Container(
-                      height: 150,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 1, color: Colors.grey),
-                      ),
-                      child: const Center(child: Text('No Image Taken')),
-                    ),
-                    const SizedBox(height: 10),
-                    ElevatedButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.camera),
-                      label: const Text('Take Picture'),
-                    ),
+                   const ImageInput()
                   ],
                 ),
+              
               ),
             ),
           ),
+          const  LocationInput(),
+          const SizedBox(height: 10,),
           ElevatedButton.icon(
             onPressed:_savePlace,
             icon: const Icon(Icons.add),
